@@ -1,5 +1,3 @@
-import { isConstructorDeclaration } from "typescript";
-
 const input: string = `650
 413
 322
