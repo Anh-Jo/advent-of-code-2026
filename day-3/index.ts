@@ -1,3 +1,4 @@
+console.time('start')
 type AvailableMapCharacter = "#" | ".";
 type InputMap = AvailableMapCharacter[][];
 const input = `
@@ -152,28 +153,21 @@ function detectSquare(
   rowStartingPosition: number,
   columnStartingPosition: number,
 ) {
-  const area = inputAsMap
-    .slice(rowStartingPosition)
-    .map((row) => row.slice(columnStartingPosition));
-
-  const max_height = area.length;
-
-  const everyPotentielSquareInRow = area[0]
-    ?.map((char, idx) => (char === "#" ? idx : false))
+  const everyPotentielSquareInRow = inputAsMap?.[rowStartingPosition]?.slice(columnStartingPosition)
+    ?.map((char, idx) =>  (char === "#" ? idx : false))
     .filter(Boolean) as number[];
 
   return everyPotentielSquareInRow.reduce((totalCount, potentialSquareSize) => {
-    if (potentialSquareSize > max_height) {
-      return totalCount;
-    }
 
-    const hasBottom = area?.[potentialSquareSize]?.[0] === "#";
+    const start = rowStartingPosition + potentialSquareSize
+
+    const hasBottom = inputAsMap?.[start]?.[columnStartingPosition] === "#";
 
     if (!hasBottom) {
       return totalCount;
     }
 
-    const hasRight = area?.[potentialSquareSize]?.[potentialSquareSize] === "#";
+    const hasRight = inputAsMap?.[start]?.[columnStartingPosition + potentialSquareSize] === "#";
 
     totalCount += hasRight ? 1 : 0;
     return totalCount;
@@ -192,3 +186,5 @@ inputAsMap.forEach((row, rowIndex) => {
 });
 
 console.log(totalCount);
+
+console.timeEnd('start')
